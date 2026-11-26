@@ -35,26 +35,59 @@ export const savePlayerProfile = (profile: PlayerProfile): void => {
   localStorage.setItem(PLAYER_STORAGE_KEY, JSON.stringify(profile));
 };
 
+
 export const saveCaseResult = (caseResult: CaseHistory): void => {
   const profile = getPlayerProfile();
+
+  // Keep only one history entry per case.
+  const historyMap = new Map<string, CaseHistory>();
+
+  profile.caseHistory.forEach((item) => {
+    const existing = historyMap.get(item.caseId);
+
+    if (
+      !existing ||
+      new Date(item.completedAt).getTime() >
+        new Date(existing.completedAt).getTime()
+    ) {
+      historyMap.set(item.caseId, item);
+    }
+  });
+
+  // Update the existing case result or add a new one.
+  historyMap.set(caseResult.caseId, caseResult);
+
+  const updatedCaseHistory = Array.from(historyMap.values());
+
+  // Calculate points using one result per case.
+  const totalPoints = updatedCaseHistory.reduce(
+    (total, item) => total + item.score,
+    0,
+  );
+
+  const completedCases = updatedCaseHistory.length;
 
   const ratingOrder = ["C", "B", "A", "S"];
 
   const currentRatingIndex = ratingOrder.indexOf(profile.bestRating);
   const newRatingIndex = ratingOrder.indexOf(caseResult.rating);
 
+  const bestRating =
+    newRatingIndex > currentRatingIndex
+      ? caseResult.rating
+      : profile.bestRating;
+
   const updatedProfile: PlayerProfile = {
     ...profile,
-    totalPoints: profile.totalPoints + caseResult.score,
-    completedCases: profile.completedCases + 1,
-    bestRating:
-      newRatingIndex > currentRatingIndex
-        ? caseResult.rating
-        : profile.bestRating,
-    caseHistory: [...profile.caseHistory, caseResult],
+    totalPoints,
+    completedCases,
+    bestRating,
+    caseHistory: updatedCaseHistory,
   };
+
+  // Check for newly unlocked achievements.
   const newAchievements = getNewAchievements(
-    updatedProfile.completedCases,
+    completedCases,
     caseResult.discoveredClues,
     caseResult.totalClues,
     caseResult.isCorrectAccusation,
@@ -62,11 +95,13 @@ export const saveCaseResult = (caseResult: CaseHistory): void => {
   );
 
   updatedProfile.achievements = [
-    ...profile.achievements,
+    ...(profile.achievements ?? []),
     ...newAchievements.map((achievement) => ({
       achievementId: achievement.id,
       unlockedAt: new Date().toISOString(),
     })),
   ];
+
   savePlayerProfile(updatedProfile);
 };
+
