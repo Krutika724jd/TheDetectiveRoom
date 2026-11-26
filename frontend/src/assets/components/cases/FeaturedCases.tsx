@@ -1,37 +1,6 @@
 import { Clock3, ArrowUpRight, Fingerprint } from "lucide-react";
 import { Link } from "react-router-dom";
-const cases = [
-  {
-    id: "CASE 001",
-    title: "The Missing Necklace",
-    description:
-      "A diamond necklace disappears during a birthday party. Four people, four different stories. Can you identify the thief?",
-    difficulty: "Easy",
-    time: "10–15 min",
-    icon: "necklace",
-    path: "/investigation/missing-necklace",
-  },
-  {
-    id: "CASE 002",
-    title: "The Locked Room Mystery",
-    description:
-      "Adrian Blackwood is found unconscious in a locked study, and a valuable diamond has disappeared. Six suspects, one locked room, and a hidden truth.",
-    difficulty: "Medium",
-    time: "20–25 min",
-    icon: "locked",
-    path: "/investigation/locked-room",
-  },
-  {
-    id: "CASE 003",
-    title: "The Locked Office",
-    description:
-      "A valuable document vanishes from a locked office. Nobody admits entering the room. What really happened?",
-    difficulty: "Medium",
-    time: "20–25 min",
-    icon: "locked",
-    path: null,
-  },
-];
+import { caseCatalog } from "../../../data/cases/caseCatalog";
 
 function FeaturedCases() {
   return (
@@ -58,7 +27,7 @@ function FeaturedCases() {
 
         {/* Case Cards */}
         <div className="grid gap-7 md:grid-cols-2 lg:grid-cols-3">
-          {cases.map((mystery) => (
+          {caseCatalog.map((mystery) => (
             <article
               key={mystery.id}
               className="group overflow-hidden border border-white/10 bg-[#1C1E23] transition duration-300 hover:-translate-y-2 hover:border-[#C49A52]/60"
@@ -110,23 +79,15 @@ function FeaturedCases() {
                 </p>
 
                 <div className="mt-6 border-t border-white/10 pt-5">
-                  {mystery.path ? (
-                    <Link
-                      to={mystery.path}
-                      className="flex w-full items-center justify-between text-sm text-[#C49A52] transition hover:text-[#d8b36f]"
-                    >
-                      <span>Start Investigation</span>
-                      <ArrowUpRight size={18} />
+                  {mystery.isAvailable && mystery.path ? (
+                    <Link to={mystery.path} className="flex w-full items-center justify-between text-sm text-[#C49A52] transition hover:text-[#d8b36f]">
+                      Start Investigation
+                      <ArrowUpRight size={16} />
                     </Link>
                   ) : (
-                    <button
-                      type="button"
-                      disabled
-                      className="flex w-full cursor-not-allowed items-center justify-between text-sm text-gray-500"
-                    >
-                      <span>Investigation coming soon</span>
-                      <ArrowUpRight size={18} />
-                    </button>
+                    <span className="flex w-full cursor-not-allowed items-center justify-between text-sm text-gray-500">
+                      Coming Soon
+                    </span>
                   )}
                 </div>
               </div>
