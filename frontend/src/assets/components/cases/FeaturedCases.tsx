@@ -1,8 +1,16 @@
 import { Clock3, ArrowUpRight, Fingerprint } from "lucide-react";
 import { Link } from "react-router-dom";
 import { caseCatalog } from "../../../data/cases/caseCatalog";
+import { useState } from "react";
 
 function FeaturedCases() {
+  const [selectedDifficulty, setSelectedDifficulty] = useState("All");
+  const filteredCases =
+    selectedDifficulty === "All"
+      ? caseCatalog
+      : caseCatalog.filter(
+          (mystery) => mystery.difficulty === selectedDifficulty,
+        );
   return (
     <section
       id="cases"
@@ -24,10 +32,25 @@ function FeaturedCases() {
             and uncover the truth.
           </p>
         </div>
-
+        <div className="flex flex-wrap gap-3">
+          {["All", "Easy", "Medium", "Hard"].map((difficulty) => (
+            <button
+              key={difficulty}
+              onClick={() => setSelectedDifficulty(difficulty)}
+              className={`rounded-full px-5 py-2 text-sm transition ${
+                selectedDifficulty === difficulty
+                  ? "bg-[#C49A52] text-black"
+                  : "border border-white/10 text-gray-400 hover:border-[#C49A52] hover:text-[#C49A52]"
+              }`}
+            >
+              {difficulty}
+            </button>
+          ))}
+        </div>
         {/* Case Cards */}
         <div className="grid gap-7 md:grid-cols-2 lg:grid-cols-3">
-          {caseCatalog.map((mystery) => (
+          {filteredCases.length > 0 ? (
+          filteredCases.map((mystery) => (
             <article
               key={mystery.id}
               className="group overflow-hidden border border-white/10 bg-[#1C1E23] transition duration-300 hover:-translate-y-2 hover:border-[#C49A52]/60"
@@ -80,7 +103,10 @@ function FeaturedCases() {
 
                 <div className="mt-6 border-t border-white/10 pt-5">
                   {mystery.isAvailable && mystery.path ? (
-                    <Link to={mystery.path} className="flex w-full items-center justify-between text-sm text-[#C49A52] transition hover:text-[#d8b36f]">
+                    <Link
+                      to={mystery.path}
+                      className="flex w-full items-center justify-between text-sm text-[#C49A52] transition hover:text-[#d8b36f]"
+                    >
                       Start Investigation
                       <ArrowUpRight size={16} />
                     </Link>
@@ -92,7 +118,16 @@ function FeaturedCases() {
                 </div>
               </div>
             </article>
-          ))}
+          ))) : (
+  <div className="col-span-full rounded-xl border border-white/10 bg-[#1C1E23] px-6 py-12 text-center">
+    <p className="text-lg font-semibold text-white">
+      No cases found
+    </p>
+    <p className="mt-2 text-sm text-gray-400">
+      There are no cases available at this difficulty yet.
+    </p>
+  </div>
+        )}
         </div>
       </div>
     </section>
