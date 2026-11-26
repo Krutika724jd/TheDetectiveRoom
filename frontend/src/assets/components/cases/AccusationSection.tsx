@@ -1,10 +1,14 @@
 import { useState, type Dispatch, type SetStateAction } from "react";
 import { Fingerprint, Send, CheckCircle2 } from "lucide-react";
 import CaseVerdict from "./CaseVerdict";
+import type { Suspect } from "../../../types/suspect";
+import type { CaseVerdict as CaseVerdictType } from "../../../types/caseVerdict";
 import { saveCaseResult } from "../../../utils/playerStorage";
-import { missingNecklaceVerdict } from "../../../data/cases/missingNecklaceVerdict";
-import { missingNecklaceSuspects } from "../../../data/cases/missingNecklace";
 interface AccusationSectionProps {
+  suspects: Suspect[];
+  verdict: CaseVerdictType;
+  caseId: string;
+  caseTitle: string;
   accusedSuspectId: number | null;
   setAccusedSuspectId: Dispatch<SetStateAction<number | null>>;
   isAccusationSubmitted: boolean;
@@ -15,8 +19,14 @@ interface AccusationSectionProps {
   onReplayCase: () => void;
   reasoning: string;
   setReasoning: Dispatch<SetStateAction<string>>;
+  finalNote: string;
+  caseNumber: string;
 }
 function AccusationSection({
+  suspects,
+  verdict,
+  caseId,
+  caseTitle,
   accusedSuspectId,
   setAccusedSuspectId,
   isAccusationSubmitted,
@@ -27,8 +37,10 @@ function AccusationSection({
   onReplayCase,
   reasoning,
   setReasoning,
+  caseNumber,
+  finalNote,
 }: AccusationSectionProps) {
-  const selectedSuspect = missingNecklaceSuspects.find(
+  const selectedSuspect = suspects.find(
     (suspect) => suspect.id === accusedSuspectId,
   );
 
@@ -42,45 +54,43 @@ function AccusationSection({
     setIsAccusationSubmitted(true);
   };
 
-const handleRevealVerdict = () => {
-  if (isVerdictRevealed || accusedSuspectId === null) {
-    return;
-  }
+  const handleRevealVerdict = () => {
+    if (isVerdictRevealed || accusedSuspectId === null) {
+      return;
+    }
 
-  const totalClues = missingNecklaceVerdict.explanation.length;
+    const totalClues = verdict.explanation.length;
 
-  const isCorrectAccusation =
-    accusedSuspectId === missingNecklaceVerdict.culpritId;
+    const isCorrectAccusation = accusedSuspectId === verdict.culpritId;
 
-  const totalScore =
-    (isCorrectAccusation ? 500 : 0) +
-    discoveredClues.length * 50 +
-    (discoveredClues.length === totalClues ? 250 : 0) +
-    100;
+    const totalScore =
+      (isCorrectAccusation ? 500 : 0) +
+      discoveredClues.length * 50 +
+      (discoveredClues.length === totalClues ? 250 : 0) +
+      100;
 
-  const detectiveRating =
-    totalScore >= 1000
-      ? "S"
-      : totalScore >= 800
-        ? "A"
-        : totalScore >= 600
-          ? "B"
-          : "C";
+    const detectiveRating =
+      totalScore >= 1000
+        ? "S"
+        : totalScore >= 800
+          ? "A"
+          : totalScore >= 600
+            ? "B"
+            : "C";
 
-  saveCaseResult({
-    caseId: "missing-necklace",
-    caseTitle: "The Missing Necklace",
-    score: totalScore,
-    rating: detectiveRating,
-    isCorrectAccusation,
-    discoveredClues: discoveredClues.length,
-    totalClues,
-    completedAt: new Date().toISOString(),
-  });
+    saveCaseResult({
+      caseId,
+      caseTitle,
+      score: totalScore,
+      rating: detectiveRating,
+      isCorrectAccusation,
+      discoveredClues: discoveredClues.length,
+      totalClues,
+      completedAt: new Date().toISOString(),
+    });
 
-  setIsVerdictRevealed(true);
-};
-
+    setIsVerdictRevealed(true);
+  };
 
   return (
     <section className="mt-16 border-t border-white/10 px-6 pt-12">
@@ -141,6 +151,11 @@ const handleRevealVerdict = () => {
 
           {isVerdictRevealed && accusedSuspectId !== null && (
             <CaseVerdict
+              verdict={verdict}
+              suspects={suspects}
+              caseNumber={caseNumber}
+              caseTitle={caseTitle}
+              finalNote={finalNote}
               accusedSuspectId={accusedSuspectId}
               discoveredClues={discoveredClues}
               onReplayCase={onReplayCase}
@@ -178,7 +193,7 @@ const handleRevealVerdict = () => {
                   Select a suspect
                 </option>
 
-                {missingNecklaceSuspects.map((suspect) => (
+                {suspects.map((suspect) => (
                   <option
                     key={suspect.id}
                     value={suspect.id}

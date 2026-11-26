@@ -1,48 +1,58 @@
+
 import { useState } from "react";
 import { Fingerprint, Search, FileSearch } from "lucide-react";
-import { missingNecklaceAnalysis } from "../../../data/cases/missingNecklaceAnalysis";
-import { missingNecklaceSuspects } from "../../../data/cases/missingNecklace";
-import { missingNecklaceClues } from "../../../data/cases/missingNecklaceClues";
+import type { Suspect } from "../../../types/suspect";
+import type { Clue } from "../../../types/clue";
+import type { SuspectAnalysis } from "../../../types/suspectAnalysis";
 
 interface SuspectEvidenceComparisonProps {
+  suspects: Suspect[];
+  clues: Clue[];
+  analysis: SuspectAnalysis[];
   discoveredClues: number[];
 }
 
 function SuspectEvidenceComparison({
+  suspects,
+  clues,
+  analysis,
   discoveredClues,
 }: SuspectEvidenceComparisonProps) {
-  const [selectedSuspectId, setSelectedSuspectId] = useState(1);
-
-  const selectedSuspect = missingNecklaceSuspects.find(
-    (suspect) => suspect.id === selectedSuspectId,
+  const [selectedSuspectId, setSelectedSuspectId] = useState(
+    suspects?.[0]?.id ?? 1
   );
 
-  const discoveredEvidence = missingNecklaceClues.filter((clue) =>
-    discoveredClues.includes(clue.id),
+  const selectedSuspect = suspects?.find(
+    (suspect) => suspect.id === selectedSuspectId
   );
-  const selectedAnalysis = missingNecklaceAnalysis.find(
-    (analysis) => analysis.suspectId === selectedSuspectId,
+
+  const discoveredEvidence = clues?.filter((clue) =>
+    discoveredClues.includes(clue.id)
+  );
+
+  const selectedAnalysis = analysis?.find(
+    (item) => item.suspectId === selectedSuspectId
   );
 
   const suspectEvidence = discoveredEvidence.map((clue) => {
-    const analysis = selectedAnalysis?.evidence.find(
-      (item) => item.clueId === clue.id,
+    const clueAnalysis = selectedAnalysis?.evidence.find(
+      (item) => item.clueId === clue.id
     );
 
     return {
       ...clue,
-      analysis: analysis ?? {
+      analysis: clueAnalysis ?? {
         type: "observation" as const,
         explanation:
           "This clue has not established a direct connection to this suspect yet.",
       },
     };
   });
+
   if (!selectedSuspect) return null;
 
   return (
     <section className="mt-16 border-t border-white/10 px-6 pt-12">
-      {/* Section Heading */}
       <div className="mb-8">
         <p className="text-xs font-semibold tracking-[4px] text-[#C49A52]">
           INVESTIGATION ANALYSIS
@@ -70,10 +80,12 @@ function SuspectEvidenceComparison({
         <select
           id="suspect-select"
           value={selectedSuspectId}
-          onChange={(event) => setSelectedSuspectId(Number(event.target.value))}
+          onChange={(event) =>
+            setSelectedSuspectId(Number(event.target.value))
+          }
           className="w-full max-w-md border border-white/20 bg-[#25262A] px-4 py-3 text-sm text-[#F5F1E8] outline-none focus:border-[#C49A52]"
         >
-          {missingNecklaceSuspects.map((suspect) => (
+          {suspects.map((suspect) => (
             <option key={suspect.id} value={suspect.id}>
               {suspect.name} — {suspect.role}
             </option>
@@ -81,15 +93,15 @@ function SuspectEvidenceComparison({
         </select>
       </div>
 
-      {/* Suspect Information */}
       <div className="grid gap-6 lg:grid-cols-2">
+        {/* Suspect Information */}
         <article className="border border-white/10 bg-[#1C1E23] p-6">
           <div className="flex items-center gap-4">
             <Fingerprint size={36} className="text-[#C49A52]" strokeWidth={1} />
 
             <div>
               <p className="text-xs tracking-[3px] text-[#C49A52]">
-                SUSPECT 0{selectedSuspect.id}
+                SUSPECT {String(selectedSuspect.id).padStart(2, "0")}
               </p>
 
               <h3 className="mt-1 font-serif text-2xl text-[#F5F1E8]">
@@ -123,7 +135,7 @@ function SuspectEvidenceComparison({
           </div>
         </article>
 
-        {/* Suspect Evidence Analysis */}
+        {/* Evidence Analysis */}
         <article className="border border-white/10 bg-[#1C1E23] p-6">
           <div className="flex items-center gap-3 border-b border-white/10 pb-5">
             <FileSearch className="text-[#C49A52]" size={25} />
@@ -161,7 +173,7 @@ function SuspectEvidenceComparison({
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <p className="text-xs tracking-widest text-[#C49A52]">
-                      CLUE 0{clue.sequence}
+                      CLUE {String(clue.sequence).padStart(2, "0")}
                     </p>
 
                     <span
@@ -191,7 +203,6 @@ function SuspectEvidenceComparison({
         </article>
       </div>
 
-      {/* Analysis Reminder */}
       <div className="mt-6 border border-[#C49A52]/20 bg-[#C49A52]/5 p-5">
         <p className="text-sm leading-7 text-gray-300">
           <span className="font-semibold text-[#C49A52]">

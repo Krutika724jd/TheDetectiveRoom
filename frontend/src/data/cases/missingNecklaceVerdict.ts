@@ -1,16 +1,4 @@
-
-export interface CaseVerdict {
-  culpritId: number;
-  title: string;
-  summary: string;
-  motive: string;
-  opportunity: string;
-  explanation: {
-    clueId: number;
-    title: string;
-    detail: string;
-  }[];
-}
+import type { CaseVerdict } from "../../types/caseVerdict";
 
 export const missingNecklaceVerdict: CaseVerdict = {
   culpritId: 4,

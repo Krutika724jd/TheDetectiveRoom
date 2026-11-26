@@ -6,20 +6,33 @@ import {
   Scale,
 } from "lucide-react";
 
-import { missingNecklaceVerdict } from "../../../data/cases/missingNecklaceVerdict";
-import { missingNecklaceSuspects } from "../../../data/cases/missingNecklace";
+import type { CaseVerdict as CaseVerdictType } from "../../../types/caseVerdict";
+import type { Suspect } from "../../../types/suspect";
 import InvestigationResults from "./InvestigationResults";
 interface CaseVerdictProps {
+  verdict: CaseVerdictType;
+  suspects: Suspect[];
+  caseNumber: string;
+  caseTitle: string;
+  finalNote: string;
   accusedSuspectId: number;
   onReplayCase: () => void;
   discoveredClues: number[];
 }
 
-function CaseVerdict({ accusedSuspectId, discoveredClues ,onReplayCase}: CaseVerdictProps) {
-  const totalClues = missingNecklaceVerdict.explanation.length;
+function CaseVerdict({
+  verdict,
+  suspects,
+  caseNumber,
+  caseTitle,
+  finalNote,
+  accusedSuspectId,
+  discoveredClues,
+  onReplayCase,
+}: CaseVerdictProps) {
+  const totalClues = verdict.explanation.length;
 
-  const isCorrectAccusation =
-    accusedSuspectId === missingNecklaceVerdict.culpritId;
+  const isCorrectAccusation = accusedSuspectId === verdict.culpritId;
 
   const cluePoints = discoveredClues.length * 50;
 
@@ -44,11 +57,7 @@ function CaseVerdict({ accusedSuspectId, discoveredClues ,onReplayCase}: CaseVer
         : totalScore >= 600
           ? "B"
           : "C";
-  const verdict = missingNecklaceVerdict;
-
-  const culprit = missingNecklaceSuspects.find(
-    (suspect) => suspect.id === verdict.culpritId,
-  );
+  const culprit = suspects.find((suspect) => suspect.id === verdict.culpritId);
 
   const isCorrect = accusedSuspectId === verdict.culpritId;
 
@@ -59,7 +68,7 @@ function CaseVerdict({ accusedSuspectId, discoveredClues ,onReplayCase}: CaseVer
       {/* Verdict Heading */}
       <div className="text-center">
         <p className="text-xs font-semibold tracking-[5px] text-[#C49A52]">
-          CASE 001 · FINAL VERDICT
+          {caseNumber} · FINAL VERDICT
         </p>
 
         <h2 className="mt-5 font-serif text-3xl text-[#F5F1E8] md:text-4xl">
@@ -67,8 +76,8 @@ function CaseVerdict({ accusedSuspectId, discoveredClues ,onReplayCase}: CaseVer
         </h2>
 
         <p className="mx-auto mt-4 max-w-2xl text-sm leading-7 text-gray-400">
-          Every investigation has an answer. Discover what really happened to
-          Priya's missing diamond necklace.
+          Every investigation has an answer. Discover what really happened in
+          {caseTitle}.
         </p>
       </div>
 
@@ -86,7 +95,7 @@ function CaseVerdict({ accusedSuspectId, discoveredClues ,onReplayCase}: CaseVer
 
         <p className="mt-3 text-sm leading-7 text-gray-400">
           {isCorrect
-            ? "You identified the person responsible for stealing the necklace."
+            ? `You identified the person responsible for the incident in ${caseTitle}.`
             : "Your accusation was incorrect. Review the evidence to discover who was responsible."}
         </p>
       </div>
@@ -154,7 +163,7 @@ function CaseVerdict({ accusedSuspectId, discoveredClues ,onReplayCase}: CaseVer
             </h3>
 
             <p className="mt-1 text-xs text-gray-500">
-              A closer look at all five clues
+              A closer look at all {totalClues} clues
             </p>
           </div>
         </div>
@@ -187,9 +196,7 @@ function CaseVerdict({ accusedSuspectId, discoveredClues ,onReplayCase}: CaseVer
           <span className="font-semibold text-[#C49A52]">
             Final Detective's Note:
           </span>{" "}
-          The evidence raises serious questions about Vikram's alibi and places
-          him near the guest bedroom. However, the clues are circumstantial
-          rather than direct proof of the theft.
+          {finalNote}
         </p>
       </div>
       <InvestigationResults
@@ -198,7 +205,7 @@ function CaseVerdict({ accusedSuspectId, discoveredClues ,onReplayCase}: CaseVer
         discoveredClues={discoveredClues.length}
         totalClues={totalClues}
         isCorrectAccusation={isCorrectAccusation}
-         onReplayCase={onReplayCase}
+        onReplayCase={onReplayCase}
       />
     </section>
   );

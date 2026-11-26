@@ -1,12 +1,4 @@
-
-export interface Clue {
-  id: number;
-  title: string;
-  category: string;
-  description: string;
-  evidence: string;
-  sequence: number;
-}
+import type { Clue } from "../../types/clue";
 
 export const missingNecklaceClues: Clue[] = [
   {

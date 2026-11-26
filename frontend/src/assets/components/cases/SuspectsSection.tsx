@@ -1,8 +1,16 @@
 
 import { Fingerprint } from "lucide-react";
-import { missingNecklaceSuspects } from "../../../data/cases/missingNecklace";
+import type { Suspect } from "../../../types/suspect";
 
-function SuspectsSection() {
+interface SuspectsSectionProps {
+  suspects: Suspect[];
+  description: string;
+}
+
+function SuspectsSection({
+  suspects,
+  description,
+}: SuspectsSectionProps) {
   return (
     <section className="mt-16 border-t border-white/10 pt-12">
       <div className="mb-8">
@@ -15,13 +23,12 @@ function SuspectsSection() {
         </h2>
 
         <p className="mt-3 max-w-2xl text-sm leading-7 text-gray-400">
-          Four people were present at the birthday celebration.
-          Each has a story to tell, but whose story can you trust?
+          {description}
         </p>
       </div>
 
       <div className="grid gap-6 md:grid-cols-2">
-        {missingNecklaceSuspects.map((suspect) => (
+        {suspects.map((suspect) => (
           <article
             key={suspect.id}
             className="border border-white/10 bg-[#1C1E23] p-6 transition duration-300 hover:border-[#C49A52]/50"
@@ -29,7 +36,7 @@ function SuspectsSection() {
             <div className="flex items-start justify-between">
               <div>
                 <p className="text-xs tracking-[3px] text-[#C49A52]">
-                  SUSPECT 0{suspect.id}
+                  SUSPECT {String(suspect.id).padStart(2, "0")}
                 </p>
 
                 <h3 className="mt-2 font-serif text-2xl text-[#F5F1E8]">

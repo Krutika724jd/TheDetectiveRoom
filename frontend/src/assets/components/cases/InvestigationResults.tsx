@@ -89,7 +89,7 @@ function InvestigationResults({
         <div className="mt-5 flex items-center justify-between">
           <span className="font-semibold text-white">Total Score</span>
           <span className="text-xl font-bold text-[#C49A52]">
-            {totalScore} / 1100
+            {totalScore} / {totalClues * 50 + 500 + 250 + 100}
           </span>
         </div>
       </div>

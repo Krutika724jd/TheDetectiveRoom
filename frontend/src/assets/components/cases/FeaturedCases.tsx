@@ -13,13 +13,13 @@ const cases = [
   },
   {
     id: "CASE 002",
-    title: "The 10:00 PM Mystery",
+    title: "The Locked Room Mystery",
     description:
-      "A confidential file is accessed after office hours. Everyone claims they left early, but the evidence says otherwise.",
-    difficulty: "Easy",
-    time: "15–20 min",
-    icon: "office",
-    path: null,
+      "Adrian Blackwood is found unconscious in a locked study, and a valuable diamond has disappeared. Six suspects, one locked room, and a hidden truth.",
+    difficulty: "Medium",
+    time: "20–25 min",
+    icon: "locked",
+    path: "/investigation/locked-room",
   },
   {
     id: "CASE 003",
