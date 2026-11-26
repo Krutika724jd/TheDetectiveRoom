@@ -1,4 +1,4 @@
-import { useState ,useEffect} from "react";
+import { useState, useEffect } from "react";
 import { Navigate, useParams } from "react-router-dom";
 import { ArrowLeft, FileText, Clock, Search, LockKeyhole } from "lucide-react";
 import SuspectsSection from "../../assets/components/cases/SuspectsSection";
@@ -12,6 +12,10 @@ import { lockedRoomClues } from "../../data/cases/lockedRoomClues";
 import { lockedRoomAnalysis } from "../../data/cases/lockedRoomAnalysis";
 import { lockedRoomVerdict } from "../../data/cases/lockedRoomVerdict";
 import { missingNecklaceVerdict } from "../../data/cases/missingNecklaceVerdict";
+import { lockedOfficeSuspects } from "../../data/cases/lockedOffice";
+import { lockedOfficeClues } from "../../data/cases/lockedOfficeClues";
+import { lockedOfficeAnalysis } from "../../data/cases/lockedOfficeAnalysis";
+import { lockedOfficeVerdict } from "../../data/cases/lockedOfficeVerdict";
 
 const caseData = {
   "missing-necklace": {
@@ -35,8 +39,8 @@ const caseData = {
       "Investigate the suspects, examine the clues, identify inconsistencies and determine what happened to the missing necklace.",
     suspectDescription:
       "Four people were present at the birthday celebration. Each has a story to tell, but whose story can you trust?",
-      finalNote:
-  "The evidence raises serious questions about Vikram's alibi and places him near the guest bedroom. However, the clues are circumstantial rather than direct proof of the theft.",
+    finalNote:
+      "The evidence raises serious questions about Vikram's alibi and places him near the guest bedroom. However, the clues are circumstantial rather than direct proof of the theft.",
   },
 
   "locked-room": {
@@ -60,8 +64,33 @@ const caseData = {
       "Investigate the six suspects, examine the evidence, uncover how the locked room mystery was possible and identify who attacked Adrian and stole the diamond.",
     suspectDescription:
       "Six people were present at Blackwood Mansion. Each has a motive, an alibi and something to hide. Whose story can you trust?",
-      finalNote:
-  "The audit trail establishes a possible motive, while the fibre evidence connects Victoria's jacket to the damaged ornament. Most significantly, the missing diamond was discovered inside a binder in her adjoining office, supported by records showing she handled it after the incident. Together, these clues strongly implicate Victoria.",
+    finalNote:
+      "The audit trail establishes a possible motive, while the fibre evidence connects Victoria's jacket to the damaged ornament. Most significantly, the missing diamond was discovered inside a binder in her adjoining office, supported by records showing she handled it after the incident. Together, these clues strongly implicate Victoria.",
+  },
+  "locked-office": {
+    id: "locked-office",
+    caseNumber: "CASE 003",
+    title: "The Locked Office",
+    difficulty: "Medium",
+    time: "20–25 min",
+    description:
+      "A confidential acquisition agreement disappears from a locked executive office. Five suspects, one missing document, and a theft that happened before anyone noticed.",
+    briefing: [
+      "Sterling Technologies is preparing for a confidential acquisition worth millions. Only a handful of senior employees know the details.",
+      "At 9:30 PM, Director Richard Sterling returns to his office and discovers that the original acquisition agreement is missing.",
+      "The office was locked, the windows were secured, and there are no signs of forced entry. Five employees were present in the building that evening.",
+      "Everyone initially believes the agreement was stolen after Richard locked the office. But the investigation may reveal that the theft happened much earlier.",
+    ],
+    mission:
+      "Identify who stole the original acquisition agreement, establish when it disappeared, and uncover how the culprit concealed it.",
+    suspectDescription:
+      "Five employees had possible motives connected to the confidential acquisition. Examine their statements, movements and the evidence before making your accusation.",
+    suspects: lockedOfficeSuspects,
+    clues: lockedOfficeClues,
+    analysis: lockedOfficeAnalysis,
+    verdict: lockedOfficeVerdict,
+    finalNote:
+      "The locked office was never the real puzzle. The timing was. Look carefully at when the agreement was last verified and who had access before the door was locked.",
   },
 };
 
@@ -73,12 +102,12 @@ function InvestigationPage() {
   const [reasoning, setReasoning] = useState("");
   const { caseId } = useParams();
   useEffect(() => {
-  setDiscoveredClues([]);
-  setAccusedSuspectId(null);
-  setIsAccusationSubmitted(false);
-  setIsVerdictRevealed(false);
-  setReasoning("");
-}, [caseId]);
+    setDiscoveredClues([]);
+    setAccusedSuspectId(null);
+    setIsAccusationSubmitted(false);
+    setIsVerdictRevealed(false);
+    setReasoning("");
+  }, [caseId]);
   const activeCase = caseData[caseId as keyof typeof caseData];
   if (!activeCase) {
     return <Navigate to="/" replace />;
@@ -200,23 +229,23 @@ function InvestigationPage() {
       />
 
       <AccusationSection
-  suspects={activeCase.suspects}
-  verdict={activeCase.verdict}
-  caseId={activeCase.id}
-  caseTitle={activeCase.title}
-  caseNumber={activeCase.caseNumber}
-  finalNote={activeCase.finalNote}
-  accusedSuspectId={accusedSuspectId}
-  setAccusedSuspectId={setAccusedSuspectId}
-  isAccusationSubmitted={isAccusationSubmitted}
-  setIsAccusationSubmitted={setIsAccusationSubmitted}
-  discoveredClues={discoveredClues}
-  isVerdictRevealed={isVerdictRevealed}
-  setIsVerdictRevealed={setIsVerdictRevealed}
-  onReplayCase={handleReplayCase}
-  reasoning={reasoning}
-  setReasoning={setReasoning}
-/>
+        suspects={activeCase.suspects}
+        verdict={activeCase.verdict}
+        caseId={activeCase.id}
+        caseTitle={activeCase.title}
+        caseNumber={activeCase.caseNumber}
+        finalNote={activeCase.finalNote}
+        accusedSuspectId={accusedSuspectId}
+        setAccusedSuspectId={setAccusedSuspectId}
+        isAccusationSubmitted={isAccusationSubmitted}
+        setIsAccusationSubmitted={setIsAccusationSubmitted}
+        discoveredClues={discoveredClues}
+        isVerdictRevealed={isVerdictRevealed}
+        setIsVerdictRevealed={setIsVerdictRevealed}
+        onReplayCase={handleReplayCase}
+        reasoning={reasoning}
+        setReasoning={setReasoning}
+      />
     </main>
   );
 }

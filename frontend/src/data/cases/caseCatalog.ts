@@ -44,7 +44,7 @@ export const caseCatalog: CaseCatalogItem[] = [
     difficulty: "Medium",
     time: "20–25 min",
     icon: "locked",
-    path: null,
-    isAvailable: false,
+    path: "/investigation/locked-office",
+    isAvailable: true,
   },
 ];
