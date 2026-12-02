@@ -87,9 +87,9 @@ export const lockedOfficeAnalysis: SuspectAnalysis[] = [
       },
       {
         clueId: 4,
-        type: "supporting",
+        type: "observation",
         explanation:
-          "A scanning session under Sophie's account occurred at 8:21 PM, with a page count matching the agreement. This supports document handling but does not independently identify the scanned pages.",
+          "The scanner records a seven-page session under Sophie's account during her office visit. This is consistent with document handling, but neither the document's identity nor the person who initiated the scan is established.",
       },
       {
         clueId: 5,
@@ -101,13 +101,13 @@ export const lockedOfficeAnalysis: SuspectAnalysis[] = [
         clueId: 6,
         type: "supporting",
         explanation:
-          "Sophie placed an unplanned archive box in the restricted records room at 8:38 PM, shortly after her office visit. This creates a connection between her movements and the eventual hiding place.",
+          "Archive footage shows Sophie placing a red document wallet inside an unscheduled box and sealing it with ST-1842. This directly connects her to concealing an item in the archive, although the wallet's contents are not yet established.",
       },
       {
         clueId: 7,
         type: "supporting",
         explanation:
-          "The original agreement was recovered inside the archive box Sophie placed there. Its document reference and signatures match the original custody record, while the archive access history shows nobody else accessed the box before its discovery.",
+          "Investigators recovered the original acquisition agreement from the red wallet Sophie placed inside the box. Its seal was intact, and continuous footage showed the box remained undisturbed until recovery. This directly connects Sophie to the concealment of the missing agreement.",
       },
     ],
   },
@@ -130,7 +130,7 @@ export const lockedOfficeAnalysis: SuspectAnalysis[] = [
         clueId: 6,
         type: "observation",
         explanation:
-          "The archive movement record identifies Sophie as the person who placed the box in storage. No evidence connects Ethan to that action.",
+          "Archive footage shows Sophie placing the red document wallet inside the box and sealing it. The footage does not connect Ethan to the wallet or its concealment.",
       },
     ],
   },

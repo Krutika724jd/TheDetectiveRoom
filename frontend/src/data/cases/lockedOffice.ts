@@ -10,7 +10,7 @@ export const lockedOfficeSuspects: Suspect[] = [
     motive:
       "He wants to prevent the acquisition and retain his position as CEO.",
     alibi:
-      "Claims he was in the conference room reviewing financial projections between 8:00 PM and 8:40 PM.",
+      "Claims he was reviewing financial projections in the conference room from 8:00 PM until approximately 8:40 PM.",
   },
   {
     id: 2,
@@ -21,7 +21,7 @@ export const lockedOfficeSuspects: Suspect[] = [
     motive:
       "A clause in the acquisition agreement could expose a legal mistake she previously made.",
     alibi:
-      "Claims she was working in the legal department reviewing contract documents.",
+      "Claims she was reviewing acquisition contracts in the legal department between 8:00 PM and 8:45 PM.",
   },
   {
     id: 3,
@@ -32,7 +32,7 @@ export const lockedOfficeSuspects: Suspect[] = [
     motive:
       "The acquisition could expose financial irregularities connected to his department.",
     alibi:
-      "Claims he was in his office preparing financial reports throughout the evening.",
+      "Claims he was preparing financial reports in his office from 8:00 PM until 8:45 PM.",
   },
   {
     id: 4,
@@ -43,7 +43,7 @@ export const lockedOfficeSuspects: Suspect[] = [
     motive:
       "She fears the acquisition will result in layoffs, including her younger brother's position in a department scheduled for closure.",
     alibi:
-      "Claims she was organizing archived documents in the administration department and only briefly visited Richard's office to deliver paperwork.",
+      "Admits visiting Richard's office between 8:16 PM and 8:24 PM, claiming she delivered revised meeting paperwork before returning to the administration department.",
   },
   {
     id: 5,
@@ -54,6 +54,6 @@ export const lockedOfficeSuspects: Suspect[] = [
     motive:
       "The acquisition could lead to an investigation of unusual security access records.",
     alibi:
-      "Claims he was investigating a security system issue on another floor.",
+      "Claims he was investigating a security system issue on another floor between 8:10 PM and 8:40 PM.",
   },
 ];

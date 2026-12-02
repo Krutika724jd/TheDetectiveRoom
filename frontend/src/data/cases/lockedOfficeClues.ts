@@ -36,39 +36,39 @@ export const lockedOfficeClues: Clue[] = [
     title: "The Administrative Scan Record",
     category: "Digital Evidence",
     description:
-      "The office scanner records a document-handling session under Sophie's account at 8:21 PM. Its job details show several pages were scanned, matching the original agreement's page count. The scan record does not identify the document itself.",
+      "The audit log of the multifunction scanner inside Richard's office records a seven-page scanning session at 8:21 PM under Sophie's account. The acquisition agreement also contains seven pages. However, the scanner log does not retain the scanned document's contents or establish its identity.",
     evidence:
-      "Sophie handled a document with the same page count as the agreement during the critical period, but this alone does not establish what was scanned.",
+      "A scanning session under Sophie's account occurred while she was inside Richard's office. The matching page count makes the record relevant to the investigation, but it does not prove that the acquisition agreement was scanned or that Sophie personally initiated the session.",
     sequence: 4,
   },
+ {
+  id: 5,
+  title: "The Acquisition Appendix",
+  category: "Motive Evidence",
+  description:
+    "A reference copy of the acquisition agreement, retained in the legal department, contains a restructuring appendix listing departments scheduled for closure after the acquisition. HR transition records confirm that Sophie's younger brother works in one of those departments. The agreement's closing checklist also states that the original signed document must be delivered to the acquiring company by 9:00 AM the following morning before the transaction can be completed. Sophie had recently asked Richard whether affected employees would be informed before the announcement.",
+  evidence:
+    "Sophie had a personal reason to delay the acquisition because her brother could lose his job. Removing the original agreement could prevent the scheduled closing until a replacement was arranged. This establishes a possible motive and a reason for the theft, but does not prove that Sophie committed it.",
+  sequence: 5,
+},
   {
-    id: 5,
-    title: "The Acquisition Appendix",
-    category: "Motive Evidence",
-    description:
-      "A copy of the agreement reveals a restructuring appendix listing departments scheduled for closure after the acquisition. Sophie's younger brother works in one of those departments. She had recently asked Richard whether affected employees would be informed before the announcement.",
-    evidence:
-      "Sophie had a personal reason to delay the acquisition, although motive alone does not prove that she stole the agreement.",
-    sequence: 5,
-  },
-  {
-    id: 6,
-    title: "The Archive Movement Record",
-    category: "Documentary Evidence",
-    description:
-      "The records-room register shows that Sophie placed a box labelled 'Legacy Payroll Files' in the restricted archive at 8:38 PM. The box was not listed in the department's scheduled archival transfer.",
-    evidence:
-      "Sophie moved an unplanned archive box shortly after leaving Richard's office. The record establishes her involvement in moving the box, not what it contained.",
-    sequence: 6,
-  },
-  {
-    id: 7,
-    title: "The Missing Original",
-    category: "Decisive Evidence",
-    description:
-      "With authorization, investigators open the archive box. Beneath old payroll files, they discover the original acquisition agreement. Its unique document reference and original signatures match the custody register. Archive records confirm that Sophie placed the box there at 8:38 PM and that nobody else accessed the restricted archive before its discovery.",
-    evidence:
-      "The original agreement was concealed in a box Sophie moved into the archive shortly before Richard locked his office. The matching document reference and archive records connect her directly to the missing agreement.",
-    sequence: 7,
-  },
+  id: 6,
+  title: "The Archive Movement Record",
+  category: "Documentary Evidence",
+  description:
+    "The records-room register shows that Sophie placed an unscheduled box labelled 'Legacy Payroll Files' in the restricted archive at 8:38 PM. Archive camera footage shows her placing a red document wallet inside the box, closing it, and applying numbered tamper-evident seal ST-1842 before placing it on the designated shelf. The archive camera continues recording, showing the sealed box remaining undisturbed until investigators arrive.",
+  evidence:
+    "Sophie personally placed a red document wallet inside the archive box and sealed it at 8:38 PM. The footage connects her to the wallet's concealment, while the recorded seal number and continuous camera footage provide a way to verify the box remained undisturbed.",
+  sequence: 6,
+},
+ {
+  id: 7,
+  title: "The Missing Original",
+  category: "Decisive Evidence",
+  description:
+    "With authorization, investigators open the archive box labelled 'Legacy Payroll Files'. Its tamper-evident seal, numbered ST-1842, is intact and matches the number recorded when Sophie sealed the box at 8:38 PM. Inside the red document wallet shown in the archive footage, investigators discover the original acquisition agreement. Its unique document reference and original signatures match the document recorded in Richard's custody register. Continuous archive footage confirms that the sealed box remained undisturbed until investigators recovered it.",
+  evidence:
+    "The original agreement was recovered from the red document wallet Sophie placed inside the archive box before sealing it. The matching seal number and continuous footage establish that the box remained undisturbed between Sophie's actions and its recovery. This directly connects Sophie to the concealment of the missing agreement.",
+  sequence: 7,
+},
 ];

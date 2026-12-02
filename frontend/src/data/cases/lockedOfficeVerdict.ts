@@ -6,9 +6,9 @@ export const lockedOfficeVerdict: CaseVerdict = {
   summary:
     "Sophie Grant stole the original acquisition agreement before Richard locked his office. She concealed it inside an archive box in the administration records room, creating the illusion that someone had somehow stolen it from a locked office.",
   motive:
-    "Sophie feared that the acquisition would result in layoffs, including her younger brother's position in a department scheduled for closure. She wanted to delay the agreement long enough for employees to learn about the planned restructuring.",
+    "Sophie feared that the acquisition would result in her younger brother losing his job because his department was scheduled for closure. The original signed agreement was required for the transaction's scheduled completion at 9:00 AM the following morning. By removing it, Sophie intended to delay the closing and gain time before the restructuring was announced.",
   opportunity:
-    "Sophie had legitimate access to Richard's office as his executive assistant. She entered at 8:16 PM, during the period after the agreement was last verified at 8:10 PM and before Richard locked the office at 8:45 PM.",
+    "Sophie had legitimate access to Richard's office as his executive assistant. She entered at 8:16 PM, after Richard verified the agreement at 8:10 PM, and left at 8:24 PM. Later, at 8:38 PM, archive footage shows her concealing a red document wallet inside a sealed box. The original agreement was subsequently recovered from that wallet.",
   explanation: [
     {
       clueId: 1,
@@ -32,7 +32,7 @@ export const lockedOfficeVerdict: CaseVerdict = {
       clueId: 4,
       title: "The Administrative Scan Record",
       detail:
-        "A scanning session under Sophie's account occurred at 8:21 PM, with a page count matching the agreement. This supports the conclusion that she handled the document during her visit.",
+        "A seven-page scanning session was recorded under Sophie's account while she was inside Richard's office. Although the page count matches the agreement, the scan record does not identify the document or prove who initiated the session. It is a supporting investigative lead, not proof of the theft.",
     },
     {
       clueId: 5,
@@ -44,13 +44,13 @@ export const lockedOfficeVerdict: CaseVerdict = {
       clueId: 6,
       title: "The Archive Movement Record",
       detail:
-        "At 8:38 PM, Sophie placed an unplanned archive box in the restricted records room. This connects her movements to the location where the missing agreement was eventually discovered.",
+        "Archive footage shows Sophie placing a red document wallet inside an unscheduled archive box and sealing it with tamper-evident seal ST-1842 at 8:38 PM. This directly connects her to concealing the wallet, although its contents are not yet established.",
     },
     {
       clueId: 7,
       title: "The Missing Original",
       detail:
-        "Investigators recovered the original acquisition agreement inside the archive box Sophie had placed there. Its unique document reference and signatures matched the custody register. The archive access history showed no other access before discovery, completing the evidence chain against Sophie.",
+        "Investigators recovered the original acquisition agreement from the red wallet Sophie placed inside the box. Its seal, ST-1842, was intact, and continuous archive footage confirmed that the box remained undisturbed until recovery. This connects Sophie directly to concealing the missing agreement.",
     },
   ],
 };
