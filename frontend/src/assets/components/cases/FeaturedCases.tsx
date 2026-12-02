@@ -32,7 +32,7 @@ function FeaturedCases() {
             and uncover the truth.
           </p>
         </div>
-        <div className="flex flex-wrap gap-3">
+        <div className="mb-10 flex flex-wrap justify-center gap-3">
           {["All", "Easy", "Medium", "Hard"].map((difficulty) => (
             <button
               key={difficulty}
@@ -50,84 +50,89 @@ function FeaturedCases() {
         {/* Case Cards */}
         <div className="grid gap-7 md:grid-cols-2 lg:grid-cols-3">
           {filteredCases.length > 0 ? (
-          filteredCases.map((mystery) => (
-            <article
-              key={mystery.id}
-              className="group overflow-hidden border border-white/10 bg-[#1C1E23] transition duration-300 hover:-translate-y-2 hover:border-[#C49A52]/60"
-            >
-              {/* Card Visual */}
-              <div className="relative flex h-48 items-center justify-center overflow-hidden bg-gradient-to-br from-[#29251F] via-[#1C1E23] to-[#101114]">
-                <div className="absolute inset-0 bg-[radial-gradient(circle,_rgba(196,154,82,0.12),_transparent_70%)]" />
+            filteredCases.map((mystery) => (
+              <article
+                key={mystery.id}
+                className={`group overflow-hidden border bg-[#1C1E23] transition duration-300 ${
+                  mystery.isAvailable
+                    ? "border-white/10 hover:-translate-y-2 hover:border-[#C49A52]/60"
+                    : "border-white/5 opacity-70"
+                }`}
+              >
+                {/* Card Visual */}
+                <div className="relative flex h-48 items-center justify-center overflow-hidden bg-gradient-to-br from-[#29251F] via-[#1C1E23] to-[#101114]">
+                  <div className="absolute inset-0 bg-[radial-gradient(circle,_rgba(196,154,82,0.12),_transparent_70%)]" />
 
-                <Fingerprint
-                  size={76}
-                  strokeWidth={0.8}
-                  className="relative text-[#C49A52]/70 transition duration-300 group-hover:scale-110"
-                />
+                  <Fingerprint
+                    size={76}
+                    strokeWidth={0.8}
+                    className="relative text-[#C49A52]/70 transition duration-300 group-hover:scale-110"
+                  />
 
-                <span className="absolute left-5 top-5 text-xs tracking-[3px] text-[#C49A52]">
-                  {mystery.id}
-                </span>
-
-                <span className="absolute bottom-5 right-5 text-[10px] tracking-[3px] text-gray-500">
-                  CLASSIFIED
-                </span>
-              </div>
-
-              {/* Card Content */}
-              <div className="p-6">
-                <div className="mb-4 flex items-center justify-between">
-                  <span
-                    className={`border px-3 py-1 text-xs ${
-                      mystery.difficulty === "Easy"
-                        ? "border-emerald-500/30 text-emerald-400"
-                        : "border-[#C49A52]/30 text-[#C49A52]"
-                    }`}
-                  >
-                    {mystery.difficulty}
+                  <span className="absolute left-5 top-5 text-xs tracking-[3px] text-[#C49A52]">
+                    {mystery.caseNumber}
                   </span>
 
-                  <span className="flex items-center gap-2 text-xs text-gray-500">
-                    <Clock3 size={14} />
-                    {mystery.time}
+                  <span className="absolute bottom-5 right-5 text-[10px] tracking-[3px] text-gray-500">
+                    CLASSIFIED
                   </span>
                 </div>
 
-                <h3 className="font-serif text-2xl text-[#F5F1E8] transition group-hover:text-[#C49A52]">
-                  {mystery.title}
-                </h3>
-
-                <p className="mt-4 min-h-20 text-sm leading-7 text-gray-400">
-                  {mystery.description}
-                </p>
-
-                <div className="mt-6 border-t border-white/10 pt-5">
-                  {mystery.isAvailable && mystery.path ? (
-                    <Link
-                      to={mystery.path}
-                      className="flex w-full items-center justify-between text-sm text-[#C49A52] transition hover:text-[#d8b36f]"
+                {/* Card Content */}
+                <div className="p-6">
+                  <div className="mb-4 flex items-center justify-between">
+                    <span
+                      className={`border px-3 py-1 text-xs ${
+                        mystery.difficulty === "Easy"
+                          ? "border-emerald-500/30 text-emerald-400"
+                          : mystery.difficulty === "Medium"
+                            ? "border-[#C49A52]/30 text-[#C49A52]"
+                            : "border-rose-500/30 text-rose-400"
+                      }`}
                     >
-                      Start Investigation
-                      <ArrowUpRight size={16} />
-                    </Link>
-                  ) : (
-                    <span className="flex w-full cursor-not-allowed items-center justify-between text-sm text-gray-500">
-                      Coming Soon
+                      {mystery.difficulty}
                     </span>
-                  )}
+
+                    <span className="flex items-center gap-2 text-xs text-gray-500">
+                      <Clock3 size={14} />
+                      {mystery.time}
+                    </span>
+                  </div>
+
+                  <h3 className="font-serif text-2xl text-[#F5F1E8] transition group-hover:text-[#C49A52]">
+                    {mystery.title}
+                  </h3>
+
+                  <p className="mt-4 min-h-20 text-sm leading-7 text-gray-400">
+                    {mystery.description}
+                  </p>
+
+                  <div className="mt-6 border-t border-white/10 pt-5">
+                    {mystery.isAvailable && mystery.path ? (
+                      <Link
+                        to={mystery.path}
+                        className="flex w-full items-center justify-between text-sm text-[#C49A52] transition hover:text-[#d8b36f]"
+                      >
+                        Start Investigation
+                        <ArrowUpRight size={16} />
+                      </Link>
+                    ) : (
+                      <span className="flex w-full cursor-not-allowed items-center justify-between text-sm text-gray-500">
+                        Coming Soon
+                      </span>
+                    )}
+                  </div>
                 </div>
-              </div>
-            </article>
-          ))) : (
-  <div className="col-span-full rounded-xl border border-white/10 bg-[#1C1E23] px-6 py-12 text-center">
-    <p className="text-lg font-semibold text-white">
-      No cases found
-    </p>
-    <p className="mt-2 text-sm text-gray-400">
-      There are no cases available at this difficulty yet.
-    </p>
-  </div>
-        )}
+              </article>
+            ))
+          ) : (
+            <div className="col-span-full rounded-xl border border-white/10 bg-[#1C1E23] px-6 py-12 text-center">
+              <p className="text-lg font-semibold text-white">No cases found</p>
+              <p className="mt-2 text-sm text-gray-400">
+                There are no cases available at this difficulty yet.
+              </p>
+            </div>
+          )}
         </div>
       </div>
     </section>
