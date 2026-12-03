@@ -9,12 +9,19 @@ export interface CaseHistory {
   completedAt: string;
 }
 
+export interface CaseProgress {
+  caseId: string;
+  discoveredClueIds: number[];
+  updatedAt: string;
+}
+
 export interface PlayerProfile {
   detectiveName: string;
   totalPoints: number;
   completedCases: number;
   bestRating: string;
   caseHistory: CaseHistory[];
+  caseProgress: CaseProgress[];
   achievements: {
     achievementId: string;
     unlockedAt: string;

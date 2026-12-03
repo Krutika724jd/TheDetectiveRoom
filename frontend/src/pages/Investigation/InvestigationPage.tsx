@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Navigate, useParams } from "react-router-dom";
 import { ArrowLeft, FileText, Clock, Search, LockKeyhole } from "lucide-react";
 import SuspectsSection from "../../assets/components/cases/SuspectsSection";
@@ -16,7 +16,7 @@ import { lockedOfficeSuspects } from "../../data/cases/lockedOffice";
 import { lockedOfficeClues } from "../../data/cases/lockedOfficeClues";
 import { lockedOfficeAnalysis } from "../../data/cases/lockedOfficeAnalysis";
 import { lockedOfficeVerdict } from "../../data/cases/lockedOfficeVerdict";
-
+import { saveCaseProgress } from "../../utils/playerStorage";
 const caseData = {
   "missing-necklace": {
     id: "missing-necklace",
@@ -96,11 +96,23 @@ const caseData = {
 
 function InvestigationPage() {
   const [discoveredClues, setDiscoveredClues] = useState<number[]>([]);
+  const { caseId } = useParams();
+  const previousCaseId = useRef(caseId);
+  useEffect(() => {
+    if (previousCaseId.current !== caseId) {
+      previousCaseId.current = caseId;
+      return;
+    }
+
+    if (caseId && discoveredClues.length > 0) {
+      saveCaseProgress(caseId, discoveredClues);
+    }
+  }, [caseId, discoveredClues]);
   const [accusedSuspectId, setAccusedSuspectId] = useState<number | null>(null);
   const [isAccusationSubmitted, setIsAccusationSubmitted] = useState(false);
   const [isVerdictRevealed, setIsVerdictRevealed] = useState(false);
   const [reasoning, setReasoning] = useState("");
-  const { caseId } = useParams();
+
   useEffect(() => {
     setDiscoveredClues([]);
     setAccusedSuspectId(null);

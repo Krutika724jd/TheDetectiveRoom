@@ -1,4 +1,4 @@
-import type { CaseHistory, PlayerProfile } from "../types/player";
+import type { CaseHistory, PlayerProfile, CaseProgress } from "../types/player";
 import { getNewAchievements } from "./achievementUtils";
 const PLAYER_STORAGE_KEY = "detective-room-player";
 
@@ -9,6 +9,7 @@ const defaultPlayer: PlayerProfile = {
   bestRating: "C",
   caseHistory: [],
   achievements: [],
+  caseProgress: [],
 };
 
 export const getPlayerProfile = (): PlayerProfile => {
@@ -25,6 +26,7 @@ export const getPlayerProfile = (): PlayerProfile => {
       ...defaultPlayer,
       ...parsedProfile,
       achievements: parsedProfile.achievements ?? [],
+      caseProgress: parsedProfile.caseProgress ?? [],
     };
   } catch {
     return defaultPlayer;
@@ -35,6 +37,32 @@ export const savePlayerProfile = (profile: PlayerProfile): void => {
   localStorage.setItem(PLAYER_STORAGE_KEY, JSON.stringify(profile));
 };
 
+export const saveCaseProgress = (
+  caseId: string,
+  discoveredClueIds: number[],
+): void => {
+  const profile = getPlayerProfile();
+
+  // Don't keep progress for a case that is already completed.
+  if (profile.caseHistory.some((item) => item.caseId === caseId)) {
+    return;
+  }
+
+  const updatedProgress: CaseProgress = {
+    caseId,
+    discoveredClueIds,
+    updatedAt: new Date().toISOString(),
+  };
+
+  const caseProgress = profile.caseProgress.filter(
+    (item) => item.caseId !== caseId,
+  );
+
+  savePlayerProfile({
+    ...profile,
+    caseProgress: [...caseProgress, updatedProgress],
+  });
+};
 
 export const saveCaseResult = (caseResult: CaseHistory): void => {
   const profile = getPlayerProfile();
@@ -83,6 +111,9 @@ export const saveCaseResult = (caseResult: CaseHistory): void => {
     completedCases,
     bestRating,
     caseHistory: updatedCaseHistory,
+    caseProgress: profile.caseProgress.filter(
+      (item) => item.caseId !== caseResult.caseId,
+    ),
   };
 
   // Check for newly unlocked achievements.
@@ -104,4 +135,3 @@ export const saveCaseResult = (caseResult: CaseHistory): void => {
 
   savePlayerProfile(updatedProfile);
 };
-

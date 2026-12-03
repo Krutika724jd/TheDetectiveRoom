@@ -1,16 +1,34 @@
 import { Clock3, ArrowUpRight, Fingerprint } from "lucide-react";
 import { Link } from "react-router-dom";
 import { caseCatalog } from "../../../data/cases/caseCatalog";
-import { useState } from "react";
-
+import { useState, useEffect } from "react";
+import { getPlayerProfile } from "../../../utils/playerStorage";
 function FeaturedCases() {
   const [selectedDifficulty, setSelectedDifficulty] = useState("All");
+  const [profile, setProfile] = useState(() => getPlayerProfile());
+
+  useEffect(() => {
+    setProfile(getPlayerProfile());
+  }, []);
   const filteredCases =
     selectedDifficulty === "All"
       ? caseCatalog
       : caseCatalog.filter(
           (mystery) => mystery.difficulty === selectedDifficulty,
         );
+  const getCaseStatus = (caseId: string) => {
+    const isCompleted = profile.caseHistory.some(
+      (item) => item.caseId === caseId,
+    );
+
+    if (isCompleted) return "Completed";
+
+    const isInProgress = profile.caseProgress.some(
+      (item) => item.caseId === caseId,
+    );
+
+    return isInProgress ? "In Progress" : "Not Started";
+  };
   return (
     <section
       id="cases"
@@ -81,17 +99,31 @@ function FeaturedCases() {
                 {/* Card Content */}
                 <div className="p-6">
                   <div className="mb-4 flex items-center justify-between">
-                    <span
-                      className={`border px-3 py-1 text-xs ${
-                        mystery.difficulty === "Easy"
-                          ? "border-emerald-500/30 text-emerald-400"
-                          : mystery.difficulty === "Medium"
-                            ? "border-[#C49A52]/30 text-[#C49A52]"
-                            : "border-rose-500/30 text-rose-400"
-                      }`}
-                    >
-                      {mystery.difficulty}
-                    </span>
+                    <div className="flex items-center gap-2">
+                      <span
+                        className={`border px-3 py-1 text-xs ${
+                          mystery.difficulty === "Easy"
+                            ? "border-emerald-500/30 text-emerald-400"
+                            : mystery.difficulty === "Medium"
+                              ? "border-[#C49A52]/30 text-[#C49A52]"
+                              : "border-rose-500/30 text-rose-400"
+                        }`}
+                      >
+                        {mystery.difficulty}
+                      </span>
+
+                      <span
+                        className={`text-[10px] font-medium ${
+                          getCaseStatus(mystery.id) === "Completed"
+                            ? "text-emerald-400"
+                            : getCaseStatus(mystery.id) === "In Progress"
+                              ? "text-[#C49A52]"
+                              : "text-gray-500"
+                        }`}
+                      >
+                        {getCaseStatus(mystery.id)}
+                      </span>
+                    </div>
 
                     <span className="flex items-center gap-2 text-xs text-gray-500">
                       <Clock3 size={14} />
