@@ -16,7 +16,7 @@ import { lockedOfficeSuspects } from "../../data/cases/lockedOffice";
 import { lockedOfficeClues } from "../../data/cases/lockedOfficeClues";
 import { lockedOfficeAnalysis } from "../../data/cases/lockedOfficeAnalysis";
 import { lockedOfficeVerdict } from "../../data/cases/lockedOfficeVerdict";
-import { saveCaseProgress } from "../../utils/playerStorage";
+import { saveCaseProgress, getPlayerProfile } from "../../utils/playerStorage";
 const caseData = {
   "missing-necklace": {
     id: "missing-necklace",
@@ -114,7 +114,11 @@ function InvestigationPage() {
   const [reasoning, setReasoning] = useState("");
 
   useEffect(() => {
-    setDiscoveredClues([]);
+    const savedProgress = getPlayerProfile().caseProgress.find(
+      (item) => item.caseId === caseId,
+    );
+
+    setDiscoveredClues(savedProgress?.discoveredClueIds ?? []);
     setAccusedSuspectId(null);
     setIsAccusationSubmitted(false);
     setIsVerdictRevealed(false);

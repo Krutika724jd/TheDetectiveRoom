@@ -28,7 +28,9 @@ function ClueInvestigation({
   const nextClue = clues[discoveredClues.length];
 
   const handleInvestigate = (clueId: number) => {
-    setDiscoveredClues((previous) => [...previous, clueId]);
+    setDiscoveredClues((previous) =>
+      previous.includes(clueId) ? previous : [...previous, clueId],
+    );
   };
 
   const discoveredClueList = clues.filter((clue) =>
